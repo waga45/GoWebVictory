@@ -18,8 +18,8 @@ export const contractAdd = ({ title, addr, remark }) =>
 export const airdropList = (params = { pageIndex: 1, pageSize: 10, contractAddr: '' }) =>
   http.post('/airdrop/list', params);
 
-export const airdropAdd = ({ title, startTime, endTime, tokenNum, contractAddr, tokenAddr, type }) =>
-  http.post('/airdrop/newAirdrop', { title, startTime, endTime, tokenNum, contractAddr, tokenAddr, type });
+export const airdropAdd = ({ title, startTime, endTime, tokenNum, contractAddr, tokenAddr, signType }) =>
+  http.post('/airdrop/newAirdrop', { title, startTime, endTime, tokenNum, contractAddr, tokenAddr, signType });
 
 export const airdropRecords = (id) => http.get('/airdrop/airdropRecord', { params: { id } });
 

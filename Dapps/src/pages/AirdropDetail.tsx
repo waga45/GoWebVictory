@@ -104,10 +104,11 @@ export default function AirdropDetail() {
         const hash = await walletClient.writeContract(request)
         setTip(`领取交易提交成功：${hash}`)
       } else {
-        const amount = parseEther(String(resp.amount))
+        const amount = String(resp.amount)
         const nonce = BigInt(resp.nonce ?? 0)
         const expire = BigInt(resp.expire ?? 0)
-        const signature = resp.signature as `0x${string}`
+        const signature = resp.signature
+        console.log(signature)
         setTip('正在模拟交易...')
         const { request } = await publicClient.simulateContract({
           account: address,

@@ -153,17 +153,17 @@ export default {
       this.fetchList();
     },
     async submitAdd() {
-      if (!this.addForm.title || !this.addForm.contractAddr || !this.addForm.tokenAddr) {
+      if (!this.addForm.title || !this.addForm.contractAddr || !this.addForm.tokenAddr||!this.addForm.signType) {
         Message.warning('请完整填写必填信息');
         return;
       }
       try {
         const payload = { ...this.addForm,
           startTime: this.normalizeDateStr(this.addForm.startTime),
-          endTime: this.normalizeDateStr(this.addForm.endTime)
+          endTime: this.normalizeDateStr(this.addForm.endTime),
         };
         const res = await airdropAdd(payload);
-        if (res.data === true) {
+        if (res.data >0) {
           Message.success('新增空投活动成功');
           this.showAdd = false;
           this.addForm = { title: '', startTime: '', endTime: '', tokenNum: null, contractAddr: '', tokenAddr: '', signType: 'Merkle' };
