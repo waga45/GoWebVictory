@@ -6,7 +6,8 @@ import { walletConnect } from 'wagmi/connectors'
 
 // ✅ 推荐：你自己的 WalletConnect Project ID
 const WALLETCONNECT_PROJECT_ID = '8a80d74566288cb89ebd0055aeb62973'
-
+const sepoliaRpc = "https://sepolia.infura.io/v3/73f047b22eb746cba870149d9263d38b"
+const mainnetRpc = "https://mainnet.infura.io/v3/73f047b22eb746cba870149d9263d38b"
 // ✅ 辅助函数：过滤出 MetaMask Provider（支持多钱包并存）
 function getMetaMaskProvider() {
   const w = window as any
@@ -49,9 +50,9 @@ export const config = createConfig({
     walletConnect({
       projectId: WALLETCONNECT_PROJECT_ID,
       metadata: {
-        name: 'My Airdrop DApp',
+        name: 'DApps',
         description: 'Airdrop claim dapp built with wagmi + vite',
-        url: 'https://yourapp.xyz',
+        url: 'https://go.19930910.xyz:8668',
         icons: ['https://yourapp.xyz/icon.png'],
       },
       showQrModal: true,
@@ -59,8 +60,8 @@ export const config = createConfig({
   ],
 
   transports: {
-    [sepolia.id]: http(),
-    [mainnet.id]: http(),
+    [sepolia.id]: http(sepoliaRpc),
+    [mainnet.id]: http(mainnetRpc),
   },
 })
 

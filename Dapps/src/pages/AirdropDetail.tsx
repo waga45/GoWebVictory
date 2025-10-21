@@ -7,6 +7,8 @@ import { airdropMerkleAbi } from '../abi/airdropMerkle'
 import { airdropSignatureAbi } from '../abi/airdropSignature'
 import './detail.css'
 import { parseEther } from 'viem'
+import { getWalletClient } from 'wagmi/actions'
+import { config as wagmiConfig } from '../wagmi'
 
 export default function AirdropDetail() {
   const nav = useNavigate()
@@ -49,8 +51,15 @@ export default function AirdropDetail() {
 
   async function onClaim() {
     if (!isConnected || !address) return setTip('请先连接钱包')
-    if (!walletClient) return setTip('钱包客户端不可用')
     if (!info) return
+    // 尝试获取 WalletClient（移动端注入环境可能 useWalletClient 为 null）
+    let wc = walletClient
+    if (!wc) {
+      try {
+        wc = await getWalletClient(wagmiConfig)
+      } catch {}
+    }
+    if (!wc) return setTip('钱包客户端不可用')
     try {
       setTip('正在获取领取信息...')
       const resp = await claimToken(idStr, address)
@@ -101,7 +110,7 @@ export default function AirdropDetail() {
           args: [BigInt(idStr), BigInt(index), amount, proof],
         })
         setTip('模拟成功，正在提交链上交易...')
-        const hash = await walletClient.writeContract(request)
+        const hash = await wc.writeContract(request)
         setTip(`领取交易提交成功：${hash}`)
       } else {
         const amount = String(resp.amount)
@@ -118,7 +127,7 @@ export default function AirdropDetail() {
           args: [BigInt(idStr), amount, nonce, expire, signature],
         })
         setTip('模拟成功，正在提交链上交易...')
-        const hash = await walletClient.writeContract(request)
+        const hash = await wc.writeContract(request)
         setTip(`领取交易提交成功：${hash}`)
       }
     } catch (e: any) {
